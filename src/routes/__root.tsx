@@ -3,7 +3,7 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
-const THEME_BOOT = `try{var t=localStorage.getItem("neondeck-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}`;
+const THEME_BOOT = `try{var t=localStorage.getItem("neondeck-theme");if(t)document.documentElement.dataset.theme=t;var saved=sessionStorage.getItem("neondeck-path");if(saved&&saved.indexOf("/neondeck/")===0){sessionStorage.removeItem("neondeck-path");if(location.pathname+location.search+location.hash!==saved)history.replaceState(null,"",saved);}}catch(e){}`;
 
 const assetBase = import.meta.env.BASE_URL;
 
